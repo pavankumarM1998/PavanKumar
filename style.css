@@ -907,6 +907,88 @@ button {
     margin-bottom: 10px;
 }
 
+.timeline-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.timeline-meta .timeline-date {
+    margin-bottom: 0;
+}
+
+.timeline-location {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.timeline-badge-current {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    background: #ecfdf5;
+    color: #059669;
+    border: 1px solid #a7f3d0;
+    border-radius: var(--border-radius-pill);
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.timeline-badge-current::before {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background-color: #10b981;
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25);
+}
+
+.timeline-skills-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--border-light);
+}
+
+.timeline-skills-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-right: 4px;
+}
+
+.timeline-skill-tag {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--color-primary);
+    background: var(--color-primary-light);
+    padding: 3px 10px;
+    border-radius: var(--border-radius-pill);
+    border: 1px solid rgba(37, 99, 235, 0.15);
+    transition: var(--transition-fast);
+}
+
+.timeline-skill-tag:hover {
+    background: #dbeafe;
+    border-color: var(--color-primary);
+    transform: translateY(-1px);
+}
+
 /* ==========================================================================
    CERTIFICATIONS SECTION (HORIZONTAL SLIDER / SCROLL SYSTEM WITH < & > BUTTONS)
    ========================================================================== */

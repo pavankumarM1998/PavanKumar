@@ -7,7 +7,7 @@
   <a href="https://github.com/pavankumarM1998/PavanKumar" target="_blank"><img src="https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>
 </p>
 
-Welcome to the official personal portfolio repository of **Pavan Kumar**, Senior Data Engineer & BI Specialist with 6+ years of experience building robust ETL/ELT pipelines, designing high-performance data models, and delivering executive-level business intelligence.
+Welcome to the official personal portfolio repository of **Pavan Kumar**, Consultant & Senior Data Engineer with 7+ years of experience building robust ETL/ELT pipelines, designing high-performance data models, and delivering executive-level business intelligence.
 
 This web application features a modern, responsive user interface designed with pure HTML, Vanilla CSS, and modern interactive JavaScript.
 
@@ -16,9 +16,9 @@ This web application features a modern, responsive user interface designed with 
 ## 🌟 Key Sections
 
 - **Hero Section**: Quick overview, interactive roles typing animation, resume download link, and direct social contacts.
-- **About Me**: Professional background spanning 6+ years in healthcare and banking data analytics, highlighting core competencies and quantifiable statistics.
+- **About Me**: Professional background spanning 7+ years in enterprise consulting, healthcare, and banking data analytics, highlighting core competencies and quantifiable statistics.
 - **Skills & Tools**: Grid display of capabilities across Databases & SQL (MS SQL Server, Azure SQL), ETL Pipelines (ADF, SSIS, Databricks), BI Tools (Power BI, DAX), and Languages (Python, Pandas, NumPy).
-- **Professional Experience**: Interactive vertical timeline detailing achievements and roles at **Cognizant** and **Happay**.
+- **Professional Experience**: Interactive vertical timeline detailing achievements and roles at **KPMG**, **Cognizant**, and **Happay**.
 - **Projects Showcase**: Interactive portfolio cards with detailed modal views for enterprise data pipelines, BI dashboards, and analytics models.
 - **Contact**: Interactive contact form and direct email/phone details.
 
