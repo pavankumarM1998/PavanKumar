@@ -1,13 +1,13 @@
 # Pavan Kumar - Personal Portfolio Web Application
 
-> 🌐 **Live Production Website**: [https://pavankumarm1998.github.io/PavanKumar/](https://pavankumarm1998.github.io/PavanKumar/)
+> 🌐 **Live Website**: [https://pavankumarm1998.github.io/PavanKumar/](https://pavankumarm1998.github.io/PavanKumar/)
 
 <p align="left">
   <a href="https://pavankumarm1998.github.io/PavanKumar/" target="_blank"><img src="https://img.shields.io/badge/Live_Portfolio-Visit_Website-0078D4?style=for-the-badge&logo=google-chrome&logoColor=white" alt="Live Portfolio Website" /></a>
   <a href="https://github.com/pavankumarM1998/PavanKumar" target="_blank"><img src="https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>
 </p>
 
-Welcome to the official personal portfolio repository of **Pavan Kumar**, Consultant & Senior Data Engineer with 7+ years of experience building robust ETL/ELT pipelines, designing high-performance data models, and delivering executive-level business intelligence.
+Welcome to the official personal portfolio repository of **Pavan Kumar**, Power BI & SQL Developer and KPMG consultant with 7+ years of experience in reporting, data modeling and SQL.
 
 This web application features a modern, responsive user interface designed with pure HTML, Vanilla CSS, and modern interactive JavaScript.
 
@@ -15,12 +15,12 @@ This web application features a modern, responsive user interface designed with 
 
 ## 🌟 Key Sections
 
-- **Hero Section**: Quick overview, interactive roles typing animation, resume download link, and direct social contacts.
-- **About Me**: Professional background spanning 7+ years in enterprise consulting, healthcare, and banking data analytics, highlighting core competencies and quantifiable statistics.
-- **Skills & Tools**: Grid display of capabilities across Databases & SQL (MS SQL Server, Azure SQL), ETL Pipelines (ADF, SSIS, Databricks), BI Tools (Power BI, DAX), and Languages (Python, Pandas, NumPy).
+- **Hero Section**: Quick overview, interactive roles typing animation, and direct social contacts.
+- **About Me**: Professional background spanning 7+ years in consulting and healthcare data analytics, highlighting core competencies and quantifiable statistics.
+- **Skills & Tools**: Grid display of capabilities across Databases & SQL (MS SQL Server, Azure SQL), ETL Pipelines (ADF, Databricks, Microsoft Fabric), BI Tools (Power BI, DAX), and Languages (Python, Pandas, NumPy).
 - **Professional Experience**: Interactive vertical timeline detailing achievements and roles at **KPMG**, **Cognizant**, and **Happay**.
-- **Projects Showcase**: Interactive portfolio cards with detailed modal views for enterprise data pipelines, BI dashboards, and analytics models.
-- **Contact**: Interactive contact form and direct email/phone details.
+- **Projects Showcase**: Interactive portfolio cards with detailed modal views for data pipelines, BI dashboards, and analytics models.
+- **Contact**: Direct email and LinkedIn details.
 
 ---
 
@@ -37,7 +37,7 @@ This web application features a modern, responsive user interface designed with 
 ```
 Personal-Portfolio/
 ├── index.html                        # Main application HTML page
-├── style.css                         # Main production stylesheet (glassmorphism & layout)
+├── style.css                         # Main stylesheet (glassmorphism & layout)
 ├── style-gold.css                    # Alternate gold-themed stylesheet variant
 ├── style-original.css                # Baseline backup stylesheet
 ├── app.js                            # Interactive logic, scroll animations, and project modals
@@ -70,5 +70,5 @@ No external server setup or build tools are required to run this application.
 
 - **Live Website**: [pavankumarm1998.github.io/PavanKumar/](https://pavankumarm1998.github.io/PavanKumar/)
 - **Email**: [pavankumar.m1432@gmail.com](mailto:pavankumar.m1432@gmail.com)
-- **LinkedIn**: [Pavan Kumar](https://www.linkedin.com/in/pavankumarbi)
+- **LinkedIn**: [Pavan Kumar](https://www.linkedin.com/in/pavankumar-data-analyst)
 - **GitHub**: [@pavankumarM1998](https://github.com/pavankumarM1998)
