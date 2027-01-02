@@ -1,77 +1,69 @@
-# Pavan Kumar - Personal Portfolio Web Application
+# Pavan Kumar: AI and Data Intelligence Portfolio
 
-> 🌐 **Live Website**: [https://pavankumarm1998.github.io/PavanKumar/](https://pavankumarm1998.github.io/PavanKumar/)
+The source of my portfolio site: <https://pavankumarm1998.github.io/PavanKumar-Portfolio/>
 
-<p align="left">
-  <a href="https://pavankumarm1998.github.io/PavanKumar/" target="_blank"><img src="https://img.shields.io/badge/Live_Portfolio-Visit_Website-0078D4?style=for-the-badge&logo=google-chrome&logoColor=white" alt="Live Portfolio Website" /></a>
-  <a href="https://github.com/pavankumarM1998/PavanKumar" target="_blank"><img src="https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>
-</p>
+It shows my experience, skills and projects, with an interactive 3D scene, a skill network, a walk through the data engineering lifecycle, and a case study page for every project.
 
-Welcome to the official personal portfolio repository of **Pavan Kumar**, Power BI & SQL Developer and KPMG consultant with 7+ years of experience in reporting, data modeling and SQL.
+Built with React, TypeScript, Vite, Tailwind CSS, Framer Motion, React Three Fiber (Three.js), Recharts and Lucide.
 
-This web application features a modern, responsive user interface designed with pure HTML, Vanilla CSS, and modern interactive JavaScript.
+## Run it
 
----
+You need Node.js 24 or newer.
 
-## 🌟 Key Sections
-
-- **Hero Section**: Quick overview, interactive roles typing animation, and direct social contacts.
-- **About Me**: Professional background spanning 7+ years in consulting and healthcare data analytics, highlighting core competencies and quantifiable statistics.
-- **Skills & Tools**: Grid display of capabilities across Databases & SQL (MS SQL Server, Azure SQL), ETL Pipelines (ADF, Databricks, Microsoft Fabric), BI Tools (Power BI, DAX), and Languages (Python, Pandas, NumPy).
-- **Professional Experience**: Interactive vertical timeline detailing achievements and roles at **KPMG**, **Cognizant**, and **Happay**.
-- **Projects Showcase**: Interactive portfolio cards with detailed modal views for data pipelines, BI dashboards, and web and mobile apps (Veyro, PitchXI, CookGenie, FarmConnect AI and more).
-- **Contact**: Direct email and LinkedIn details.
-
----
-
-## 🛠️ Technology Stack
-
-- **Frontend Core**: Semantic HTML5, Vanilla CSS3, JavaScript (ES6+).
-- **Styling & Icons**: Custom design system with glassmorphism, glowing CSS effects, Google Fonts (*Inter*, *Manrope*, *Fira Code*, *Caveat*), and Bootstrap Icons.
-- **Animations**: CSS keyframes, interactive modals, and custom JavaScript scroll-reveal observers.
-
----
-
-## 📁 Repository Structure
-
-```
-Personal-Portfolio/
-├── index.html                        # Main application HTML page
-├── style.css                         # Main stylesheet (glassmorphism & layout)
-├── style-gold.css                    # Alternate gold-themed stylesheet variant
-├── style-original.css                # Baseline backup stylesheet
-├── app.js                            # Interactive logic, scroll animations, and project modals
-├── fraud_detection_architecture.png  # Real-Time Fraud & Anomaly Detection Lakehouse Architecture
-├── customer_cdc_architecture.png     # Customer 360 Lakehouse CDC & SCD Type 2 Architecture
-├── veyro_architecture.png            # Veyro Databricks-only Architecture diagram
-├── adf_pipeline_architecture.png     # Azure Data Factory ELT Architecture diagram
-├── pitchxi_home.png                  # PitchXI screenshot
-├── cookgenie_screens.jpg             # CookGenie screenshots
-├── farmconnect_overview.png          # FarmConnect AI feature overview
-└── README.md                         # Project documentation
+```bash
+npm install
+npm run dev
 ```
 
----
+Open the address that it prints, ending in `/PavanKumar-Portfolio/`.
 
-## 🚀 Getting Started
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Starts the site and reloads it while you edit |
+| `npm run build` | Checks the types and writes the finished site to `dist/` |
+| `npm run preview` | Serves `dist/`, to check the finished site |
+| `npm run resume` | Makes the resume PDF again from the settings below (needs Chrome or Edge) |
 
-No external server setup or build tools are required to run this application.
+## Change the content
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/pavankumarM1998/PavanKumar.git
-   ```
-2. Navigate to the project directory:
-   ```bash
-   cd PavanKumar
-   ```
-3. Open `index.html` directly in any web browser, or view the live site at **[https://pavankumarm1998.github.io/PavanKumar/](https://pavankumarm1998.github.io/PavanKumar/)**.
+All text and links are in `src/config/`. The pages read from these files.
 
----
+| File | Content |
+| --- | --- |
+| `profile.ts` | Name, role, links, availability, hero and About text, resume path, contact form address |
+| `experience.ts` | Employers, titles, dates and contributions |
+| `skills.ts` | The skill network: categories, skills, connections and where each one is used |
+| `projects.ts` | Project cards and case studies |
+| `architecture.ts` | The stages of the data engineering lifecycle |
+| `achievements.ts` | Figures and certifications |
 
-## 📬 Contact & Connect
+**Add a project:** copy an entry in `projects.ts`, give it a new `slug`, and put its pictures in `public/images/`. Its page, its preview for social media and its sitemap entry are made by the build.
 
-- **Live Website**: [pavankumarm1998.github.io/PavanKumar/](https://pavankumarm1998.github.io/PavanKumar/)
-- **Email**: [pavankumar.m1432@gmail.com](mailto:pavankumar.m1432@gmail.com)
-- **LinkedIn**: [Pavan Kumar](https://www.linkedin.com/in/pavankumar-data-analyst)
-- **GitHub**: [@pavankumarM1998](https://github.com/pavankumarM1998)
+**Resume:** `npm run resume` writes `public/resume/Pavan-Kumar-Resume.pdf` from these files. It leaves out the phone number because the file is public. To use your own PDF, replace that file.
+
+**Address, title or description of the site:** change `site` in `profile.ts`. If you rename the repository, change `url` there too, because GitHub Pages uses the repository name in the address.
+
+**Contact form:** without an address, the form opens the visitor's email app with the message filled in. To send messages directly, create a form at a service such as Formspree and put its public address in `contact.endpoint` in `profile.ts`. Never put an API key in this repository.
+
+## How it is organized
+
+```text
+src/config/      Content
+src/sections/    Home page sections
+src/pages/       Case study page
+src/components/  Shared parts: navigation, flow diagrams, icons
+src/scene/       3D scene and the still picture used in its place
+src/lib/         Router, scroll position, device check
+scripts/         Page and sitemap generation, resume PDF
+```
+
+- **3D scene:** it loads after the page is ready. Phones, slow devices and visitors who prefer reduced motion get a still picture, and Three.js is not downloaded.
+- **Project pages:** each one is a real page at `/projects/<name>/` with its own title and description, so links can be shared.
+
+## Publish
+
+GitHub Actions (`.github/workflows/deploy.yml`) builds every push and publishes `main` only.
+
+**Before the first publish:** in the repository, open **Settings > Pages** and set **Source** to **GitHub Actions**. With the older "Deploy from a branch" setting, GitHub would serve the source files and the page would be blank.
+
+`robots.txt` is included for a move to a custom domain. On `github.io`, search engines only read the one at the root of the domain.

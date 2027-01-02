@@ -1,0 +1,183 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/space-grotesk';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/jetbrains-mono';
+
+@theme {
+  --color-ink: #080d19;
+  --color-panel: #111c32;
+  --color-blue: #246bfd;
+  --color-cyan: #00d5ff;
+  --color-violet: #8b5cf6;
+  --color-text: #eaf2ff;
+  --color-muted: #94a3b8;
+  --color-line: rgb(148 163 184 / 0.16);
+  --font-display: 'Space Grotesk Variable', 'Space Grotesk', system-ui, sans-serif;
+  --font-sans: 'Inter Variable', Inter, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
+  --breakpoint-nav: 60rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    color-scheme: dark;
+    background: var(--color-ink);
+  }
+  body {
+    margin: 0;
+    overflow-x: clip;
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  button { cursor: pointer; }
+  :focus-visible {
+    outline: 2px solid var(--color-cyan);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  ::selection { background: rgb(36 107 253 / 0.55); }
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 78rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+  }
+
+  /* One fixed backdrop for the page: two soft lights and a fine data grid. No blur filters, so it stays cheap. */
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    background: var(--color-ink);
+    pointer-events: none;
+  }
+  .backdrop::before {
+    content: '';
+    position: absolute;
+    inset: -20%;
+    background:
+      radial-gradient(38% 42% at 78% 22%, rgb(36 107 253 / 0.2), transparent 70%),
+      radial-gradient(34% 40% at 14% 78%, rgb(139 92 246 / 0.13), transparent 70%);
+    animation: drift 36s ease-in-out infinite alternate;
+  }
+  .backdrop::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgb(148 163 184 / 0.17) 1px, transparent 1px);
+    background-size: 34px 34px;
+    mask-image: radial-gradient(90% 70% at 50% 30%, #000, transparent);
+  }
+
+  .glass {
+    position: relative;
+    border: 1px solid var(--color-line);
+    border-radius: 1.25rem;
+    background: linear-gradient(160deg, rgb(23 38 68 / 0.72), rgb(13 22 41 / 0.72));
+    box-shadow: inset 0 1px 0 rgb(234 242 255 / 0.05), 0 24px 48px -32px rgb(0 0 0 / 0.9);
+  }
+
+  /* A light that follows the pointer along the border of a card. */
+  .glow::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: radial-gradient(22rem circle at var(--mx, 50%) var(--my, 0%), var(--color-cyan), var(--color-blue) 35%, var(--color-violet) 60%, transparent 78%);
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+  }
+  .glow:hover::before, .glow:focus-within::before, .glow[data-active='true']::before { opacity: 1; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 3rem;
+    padding: 0.7rem 1.4rem;
+    border: 1px solid transparent;
+    border-radius: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background-color 0.2s, border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary { background: var(--color-blue); color: #fff; box-shadow: 0 10px 30px -12px rgb(36 107 253 / 0.9); }
+  .btn-primary:hover { background: #3a7bff; box-shadow: 0 12px 38px -10px rgb(0 213 255 / 0.55); }
+  .btn-quiet { border-color: rgb(148 163 184 / 0.32); background: rgb(17 28 50 / 0.65); color: var(--color-text); }
+  .btn-quiet:hover { border-color: var(--color-cyan); background: rgb(17 28 50 / 1); }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--color-line);
+    border-radius: 0.5rem;
+    background: rgb(8 13 25 / 0.5);
+    padding: 0.2rem 0.6rem;
+    color: #c3d0e4;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    line-height: 1.5;
+  }
+
+  .field {
+    scroll-margin-top: 9rem;
+    width: 100%;
+    border: 1px solid rgb(148 163 184 / 0.4);
+    border-radius: 0.75rem;
+    background: rgb(8 13 25 / 0.65);
+    padding: 0.75rem 1rem;
+    color: var(--color-text);
+    font-size: 1rem;
+  }
+  .field:hover { border-color: rgb(148 163 184 / 0.65); }
+  .field[aria-invalid='true'] { border-color: #fb7185; }
+
+  .text-gradient {
+    background: linear-gradient(100deg, #fff 15%, #a9d8ff 55%, #b9a4ff 95%);
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Data moving along a connection. */
+  .flow-line { stroke-dasharray: 3 9; animation: flow 1.4s linear infinite; }
+  .spin-slow { transform-box: fill-box; transform-origin: center; animation: spin 90s linear infinite; }
+  .rise { animation: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .pulse-dot { animation: pulse-dot 2.4s ease-in-out infinite; }
+}
+
+@keyframes drift { to { transform: translate3d(3%, -4%, 0) scale(1.06); } }
+@keyframes flow { to { stroke-dashoffset: -24; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+@keyframes pulse-dot { 50% { opacity: 0.35; } }
+
+/* Phones and small tablets keep these still. Moving lines cost battery there, and are hard to see. */
+@media (width < 60rem) {
+  .flow-line, .backdrop::before { animation: none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
+}
