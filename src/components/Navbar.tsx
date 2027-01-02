@@ -49,7 +49,7 @@ export function Navbar({ onHome }: { onHome: boolean }) {
     <header className="fixed inset-x-0 top-0 z-50">
       <div className="border-b border-line bg-ink/80 backdrop-blur-md">
         <div className="wrap flex h-18 items-center justify-between gap-4">
-          <Link href={href()} className="flex items-center gap-2.5 font-display text-lg font-bold tracking-[0.14em]">
+          <Link href={href()} className="flex items-center gap-2.5 font-display text-[0.95rem] font-bold tracking-[0.06em] whitespace-nowrap sm:text-lg sm:tracking-[0.1em]">
             <img src={href('favicon.svg')} alt="" width="32" height="32" />{profile.brand}
           </Link>
           <nav aria-label="Main" className="hidden nav:block">
@@ -71,7 +71,7 @@ export function Navbar({ onHome }: { onHome: boolean }) {
           <div className="flex items-center gap-1">
             <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className={`${iconLink} max-sm:hidden`}><LinkedInIcon /></a>
             <a href={profile.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className={`${iconLink} max-sm:hidden`}><GitHubIcon /></a>
-            <a href={href(profile.resume)} download className="btn btn-quiet ml-2 min-h-11 px-4 py-2 text-sm"><Download size={16} aria-hidden="true" /> Resume</a>
+            <a href={href(profile.resume)} download className="btn btn-quiet min-h-11 sm:ml-2 px-4 py-2 text-sm"><Download size={16} aria-hidden="true" /> <span className="max-[24rem]:sr-only">Resume</span></a>
             <button ref={toggle} type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? 'Close menu' : 'Open menu'} className={`${iconLink} text-text nav:hidden`}>
               {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
             </button>

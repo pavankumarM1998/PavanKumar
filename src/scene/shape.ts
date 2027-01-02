@@ -21,8 +21,9 @@ export function seeded(seed: number) {
 }
 
 export const labels: { text: string; color: string; at: Vec3 }[] = [
-  { text: 'SQL', color: '#00d5ff', at: [-2.15, 1.2, 0.5] },
-  { text: 'Python', color: '#8b5cf6', at: [1.95, 1.45, 0.2] },
-  { text: 'Power BI', color: '#5b93ff', at: [2.1, -1.1, 0.6] },
-  { text: 'AI', color: '#00d5ff', at: [-1.75, -1.45, 0.7] },
+  { text: 'SQL', color: '#00d5ff', at: [-2.2, 1.1, 0.5] },
+  { text: 'Databricks', color: '#8b5cf6', at: [1.65, 1.6, 0.2] },
+  { text: 'Fabric', color: '#00d5ff', at: [2.4, 0.1, 0.5] },
+  { text: 'Power BI', color: '#5b93ff', at: [1.6, -1.6, 0.6] },
+  { text: 'AI', color: '#8b5cf6', at: [-1.85, -1.3, 0.7] },
 ]

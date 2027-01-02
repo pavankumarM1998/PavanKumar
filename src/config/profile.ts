@@ -8,7 +8,7 @@ export const site = {
 }
 
 export const profile = {
-  brand: 'PAVAN',
+  brand: 'PAVAN KUMAR',
   name: 'M Pavan Kumar',
   role: 'Consultant – Power BI Developer',
   company: 'KPMG',

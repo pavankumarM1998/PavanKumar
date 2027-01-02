@@ -36,7 +36,7 @@ function Scene() {
   return (
     <>
       <div className={`absolute inset-0 grid place-items-center transition-opacity duration-700 ${live ? 'opacity-0' : 'opacity-100'}`}>
-        <div className="aspect-square h-full max-h-[34rem] max-w-full"><StaticScene /></div>
+        <div className="aspect-square h-full max-h-[30rem] max-w-full"><StaticScene /></div>
       </div>
       {tier !== 'static' && (
         <div data-testid="scene-3d" className={`absolute -inset-x-[12%] -inset-y-[14%] transition-opacity duration-1000 ${live ? 'opacity-100' : 'opacity-0'}`}>
@@ -66,7 +66,7 @@ export function Hero() {
               <span key={item} className="flex gap-3">{i > 0 && <span aria-hidden="true" className="text-blue">|</span>}{item}</span>
             ))}
           </p>
-          <h1 id="hero-title" {...rise(1)} className="rise text-[clamp(2.75rem,7.2vw,5.5rem)] leading-[1.02] lg:text-[min(5.9vw,11svh,6rem)]">
+          <h1 id="hero-title" {...rise(1)} className="rise text-[clamp(2.75rem,7.2vw,5.5rem)] leading-[1.02] lg:text-[min(4.6vw,9svh,4.75rem)]">
             <span className="text-gradient">{hero.heading}</span>
           </h1>
           <p {...rise(2)} className="rise mt-6 max-w-xl text-lg short:mt-4 text-[#b7c5db]">{hero.text}</p>
@@ -89,8 +89,8 @@ export function Hero() {
           animate={{ opacity: 1 }}
           transition={{ duration: 1.1 }}
           role="img"
-          aria-label="A glowing data sphere connected to floating nodes labelled SQL, Python, Power BI and AI"
-          className="relative h-[20rem] sm:h-[24rem] lg:h-[min(40rem,70svh)]"
+          aria-label="A glowing data sphere connected to floating nodes labelled SQL, Databricks, Fabric, Power BI and AI"
+          className="relative h-[20rem] sm:h-[24rem] lg:h-[min(35rem,62svh)]"
         >
           <Scene />
         </m.div>
