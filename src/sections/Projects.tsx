@@ -17,7 +17,7 @@ function ProjectCard({ project }: { project: Project }) {
     <article onPointerMove={trackGlow} className="glass glow group flex h-full flex-col overflow-hidden">
       <div className={`relative overflow-hidden border-b border-line bg-[#0a1326] ${large ? 'h-44 sm:h-52' : 'h-44'}`}>
         {image ? (
-          <img src={href(image.src)} alt="" width={image.width} height={image.height} loading="lazy" className="h-full w-full object-cover object-top opacity-90 transition-transform duration-500 group-hover:scale-[1.04]" />
+          <img src={href(image.src)} alt="" width={image.width} height={image.height} loading="lazy" className="h-full w-full object-cover object-top-left opacity-90 transition-transform duration-500 group-hover:scale-[1.04]" />
         ) : (
           <div className="grid h-full place-items-center bg-[radial-gradient(60%_90%_at_50%_100%,rgb(36_107_253/0.32),transparent)] px-5 sm:px-8"><FlowPicture steps={project.flow} /></div>
         )}
