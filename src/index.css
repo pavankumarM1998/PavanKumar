@@ -16,6 +16,9 @@
   --font-sans: 'Inter Variable', Inter, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
   --breakpoint-nav: 60rem;
+  /* Small text never gets too small to read on computers. */
+  --text-xs: max(0.75rem, 11px);
+  --text-sm: max(0.875rem, 12px);
 }
 
 /* Laptops, where the browser leaves little height for the first screen. */
@@ -30,14 +33,14 @@
   }
   /* Computers show everything a little smaller than phones. All sizes follow this one. */
   @media (width >= 60rem) {
-    html { font-size: 90%; }
+    html { font-size: 80%; }
   }
   body {
     margin: 0;
     overflow-x: clip;
     color: var(--color-text);
     font-family: var(--font-sans);
-    font-size: 1rem;
+    font-size: max(1rem, 13px);
     line-height: 1.65;
     -webkit-font-smoothing: antialiased;
   }
@@ -60,7 +63,7 @@
 @layer components {
   .wrap {
     width: 100%;
-    max-width: 100rem;
+    max-width: 112rem;
     margin-inline: auto;
     padding-inline: clamp(1.25rem, 5vw, 5rem);
   }
@@ -143,7 +146,7 @@
     padding: 0.2rem 0.6rem;
     color: #c3d0e4;
     font-family: var(--font-mono);
-    font-size: 0.8rem;
+    font-size: max(0.8rem, 11.5px);
     line-height: 1.5;
   }
 

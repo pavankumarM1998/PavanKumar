@@ -71,7 +71,7 @@ export function Skills() {
             {all.map((s) => {
               const lit = s.name === focus || related.has(s.name)
               return (
-                <button key={s.name} {...nodeProps(s.name)} style={{ left: `${s.x}%`, top: `${s.y}%`, opacity: shown(s.category.id) ? (lit ? 1 : 0.72) : lit ? 0.75 : 0.18 }} className={`absolute flex min-h-9 w-max -translate-1/2 items-center gap-2 rounded-xl border px-3 font-mono text-[0.82rem] transition-[opacity,border-color,background-color] duration-300 ${s.name === focus ? 'border-cyan bg-[#0d2a4a] text-white shadow-[0_0_24px_rgb(0_213_255/0.35)]' : lit ? 'border-cyan/60 bg-[#0f1d36]' : 'border-line bg-[#0b1324]'}`}>
+                <button key={s.name} {...nodeProps(s.name)} style={{ left: `${s.x}%`, top: `${s.y}%`, opacity: shown(s.category.id) ? (lit ? 1 : 0.72) : lit ? 0.75 : 0.18 }} className={`absolute flex min-h-9 w-max -translate-1/2 items-center gap-2 rounded-xl border px-3 font-mono text-[max(0.82rem,11.5px)] transition-[opacity,border-color,background-color] duration-300 ${s.name === focus ? 'border-cyan bg-[#0d2a4a] text-white shadow-[0_0_24px_rgb(0_213_255/0.35)]' : lit ? 'border-cyan/60 bg-[#0f1d36]' : 'border-line bg-[#0b1324]'}`}>
                   <span className="size-1.5 rounded-full" style={{ background: s.category.color }} />{s.name}
                 </button>
               )

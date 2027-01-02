@@ -66,7 +66,7 @@ export function Projects() {
     <section id="projects" data-nav="projects" aria-labelledby="projects-title" className="py-14 lg:grid lg:min-h-[calc(100svh-5.5rem)] lg:content-center lg:py-6 lg:short:py-3">
       <div className="wrap">
         <Reveal className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-          <h2 id="projects-title" className="text-4xl md:text-5xl lg:short:text-4xl">Projects</h2>
+          <h2 id="projects-title" className="text-4xl md:text-5xl">Projects</h2>
           <div role="tablist" aria-label="Project groups" onKeyDown={onKeyDown} className="grid grid-cols-3 gap-1 rounded-2xl border border-line bg-[#0b1324] p-1 lg:flex">
             {groups.map(({ id, title, list }, i) => (
               <button

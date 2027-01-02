@@ -19,9 +19,9 @@ export function Reveal({ children, delay = 0, className }: { children: ReactNode
   )
 }
 
-export function Section({ id, nav, title, intro, children }: { id: string; nav: string; title: string; intro?: string; children: ReactNode }) {
+export function Section({ id, nav, title, intro, className = '', children }: { id: string; nav: string; title: string; intro?: string; className?: string; children: ReactNode }) {
   return (
-    <section id={id} data-nav={nav} aria-labelledby={`${id}-title`} className="py-20 md:py-28">
+    <section id={id} data-nav={nav} aria-labelledby={`${id}-title`} className={`py-20 md:py-28 lg:py-20 ${className}`}>
       <div className="wrap">
         <Reveal className="mb-10 grid gap-4 md:mb-14 lg:grid-cols-[1.25fr_1fr] lg:items-end lg:gap-16">
           <h2 id={`${id}-title`} className="text-4xl md:text-5xl">{title}</h2>

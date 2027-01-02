@@ -66,7 +66,7 @@ export function Hero() {
               <span key={item} className="flex gap-3">{i > 0 && <span aria-hidden="true" className="text-blue">|</span>}{item}</span>
             ))}
           </p>
-          <h1 id="hero-title" {...rise(1)} className="rise text-[clamp(2.75rem,7.2vw,5.5rem)] leading-[1.02] lg:text-[min(4.6vw,9svh,4.75rem)]">
+          <h1 id="hero-title" {...rise(1)} className="rise text-[clamp(2.75rem,7.2vw,5.5rem)] leading-[1.02] nav:text-[4rem] lg:text-[min(4vw,8svh,4.5rem)]">
             <span className="text-gradient">{hero.heading}</span>
           </h1>
           <p {...rise(2)} className="rise mt-6 max-w-xl text-lg short:mt-4 text-[#b7c5db]">{hero.text}</p>
@@ -90,7 +90,7 @@ export function Hero() {
           transition={{ duration: 1.1 }}
           role="img"
           aria-label="A glowing data sphere connected to floating nodes labelled SQL, Databricks, Fabric, Power BI and AI"
-          className="relative h-[20rem] sm:h-[24rem] lg:h-[min(35rem,62svh)]"
+          className="relative h-[20rem] sm:h-[24rem] lg:h-[min(35rem,58svh)]"
         >
           <Scene />
         </m.div>

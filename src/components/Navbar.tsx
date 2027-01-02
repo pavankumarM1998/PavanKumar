@@ -13,6 +13,7 @@ const items = [
   { id: 'experience', label: 'Experience' },
   { id: 'skills', label: 'Skills' },
   { id: 'projects', label: 'Projects' },
+  { id: 'certifications', label: 'Certifications' },
   { id: 'contact', label: 'Contact' },
 ]
 
@@ -78,7 +79,7 @@ export function Navbar({ onHome }: { onHome: boolean }) {
           </div>
         </div>
       </div>
-      <m.div style={{ scaleX: progress }} className="h-0.5 origin-left bg-linear-to-r from-cyan via-blue to-violet" aria-hidden="true" />
+      <m.div style={{ scaleX: progress }} className="h-[2px] origin-left bg-linear-to-r from-cyan via-blue to-violet" aria-hidden="true" />
       <AnimatePresence>
         {open && (
           <m.nav

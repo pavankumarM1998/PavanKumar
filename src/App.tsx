@@ -10,6 +10,7 @@ import { findProject } from './config/projects'
 import { href, parseRoute, restoreScroll, showAllSections, startsLower, usePathname } from './lib/router'
 import { About } from './sections/About'
 import { Achievements } from './sections/Achievements'
+import { Certifications } from './sections/Certifications'
 import { Architecture } from './sections/Architecture'
 import { Contact } from './sections/Contact'
 import { Experience } from './sections/Experience'
@@ -22,7 +23,7 @@ const loadCaseStudy = () => import('./pages/CaseStudy')
 const CaseStudy = lazy(loadCaseStudy)
 const loadFeatures = () => import('./lib/motionFeatures').then((mod) => mod.default)
 
-const sections = [About, Experience, Skills, Projects, Architecture, Achievements, Contact]
+const sections = [About, Experience, Skills, Projects, Architecture, Achievements, Certifications, Contact]
 
 /** Shows the hero first, then adds the other sections one at a time, so a phone stays responsive while the page starts. */
 function Home() {
