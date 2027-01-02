@@ -64,7 +64,7 @@ export default function CaseStudy({ project }: { project: Project }) {
       </Reveal>
 
       <Block title="Technology stack"><Tags items={project.stack} /></Block>
-      <Block title={project.status.label === 'In development' ? 'Progress and plan' : 'Implementation'}>
+      <Block title="Implementation">
         <ul className="list-disc space-y-2.5 pl-5 marker:text-blue">{project.implementation.map((item) => <li key={item}>{item}</li>)}</ul>
       </Block>
       <Block title="Challenges and solutions">

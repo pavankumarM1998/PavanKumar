@@ -58,23 +58,23 @@ export function Hero() {
   const textY = useTransform(scrollY, [0, 700], [0, reduced ? 0 : 70])
   const fade = useTransform(scrollY, [0, 620], [1, reduced ? 1 : 0.15])
   return (
-    <section id="home" data-nav="home" aria-labelledby="hero-title" className="relative flex min-h-svh flex-col overflow-x-clip pt-24">
+    <section id="home" data-nav="home" aria-labelledby="hero-title" className="relative flex min-h-svh flex-col overflow-x-clip pt-24 short:pt-20">
       <div className="wrap grid flex-1 items-center gap-4 lg:grid-cols-[1.08fr_1fr]">
-        <m.div style={{ y: textY, opacity: fade }} className="relative z-10 py-6">
-          <p {...rise(0)} className="rise mb-6 flex flex-wrap gap-x-3 gap-y-1 font-mono text-xs text-[#8fdcff] uppercase sm:text-sm">
+        <m.div style={{ y: textY, opacity: fade }} className="relative z-10 py-6 short:py-3">
+          <p {...rise(0)} className="rise mb-6 flex flex-wrap gap-x-3 short:mb-4 gap-y-1 font-mono text-xs text-[#8fdcff] uppercase sm:text-sm">
             {hero.eyebrow.map((item, i) => (
               <span key={item} className="flex gap-3">{i > 0 && <span aria-hidden="true" className="text-blue">|</span>}{item}</span>
             ))}
           </p>
-          <h1 id="hero-title" {...rise(1)} className="rise text-[clamp(2.75rem,7.2vw,5.5rem)] leading-[1.02]">
+          <h1 id="hero-title" {...rise(1)} className="rise text-[clamp(2.75rem,7.2vw,5.5rem)] leading-[1.02] lg:text-[min(5.9vw,11svh,6rem)]">
             <span className="text-gradient">{hero.heading}</span>
           </h1>
-          <p {...rise(2)} className="rise mt-6 max-w-xl text-lg text-[#b7c5db]">{hero.text}</p>
-          <div {...rise(3)} className="rise mt-9 flex flex-wrap gap-3">
+          <p {...rise(2)} className="rise mt-6 max-w-xl text-lg short:mt-4 text-[#b7c5db]">{hero.text}</p>
+          <div {...rise(3)} className="rise mt-9 flex short:mt-6 flex-wrap gap-3">
             <Link href={href('#projects')} className="btn btn-primary">Explore My Work <ArrowDown size={18} aria-hidden="true" /></Link>
             <a href={href(profile.resume)} download className="btn btn-quiet"><Download size={18} aria-hidden="true" /> Download Resume</a>
           </div>
-          <div {...rise(4)} className="rise mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <div {...rise(4)} className="rise mt-8 flex short:mt-5 flex-wrap items-center gap-x-6 gap-y-3">
             <div className="flex gap-2">
               <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" className="grid size-11 place-items-center rounded-xl border border-line text-muted hover:border-cyan hover:text-cyan"><LinkedInIcon /></a>
               <a href={profile.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" className="grid size-11 place-items-center rounded-xl border border-line text-muted hover:border-cyan hover:text-cyan"><GitHubIcon /></a>
@@ -96,7 +96,7 @@ export function Hero() {
         </m.div>
       </div>
       <div className="relative z-10 border-t border-line bg-ink/60">
-        <dl className="wrap grid gap-x-10 gap-y-3 py-5 md:grid-cols-3">
+        <dl className="wrap grid gap-x-10 gap-y-3 py-5 md:grid-cols-3 short:py-3">
           {hero.facts.map((fact) => (
             <div key={fact.label} className="flex gap-3 text-sm md:block">
               <dt className="w-24 shrink-0 text-muted">{fact.label}</dt>

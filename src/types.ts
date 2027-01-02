@@ -16,15 +16,14 @@ export interface ProjectImage {
   height: number
 }
 
-export type ProjectCategory = 'data' | 'bi' | 'ai'
-export type StatusTone = 'live' | 'open' | 'work' | 'progress'
+export type ProjectGroup = 'data' | 'bi' | 'ai'
+export type StatusTone = 'live' | 'open'
 
 export interface Project {
   slug: string
   title: string
   tagline: string
-  featured: boolean
-  categories: ProjectCategory[]
+  group: ProjectGroup
   status: { label: string; tone: StatusTone }
   highlights: string[]
   stack: string[]

@@ -1,72 +1,81 @@
-import { AnimatePresence, m } from 'framer-motion'
-import { ArrowRight } from 'lucide-react'
-import { useState } from 'react'
+import { ArrowRight, Check } from 'lucide-react'
 import { FlowPicture } from '../components/FlowDiagram'
 import { GitHubIcon } from '../components/icons'
 import { Link } from '../components/Link'
 import { Reveal, Section, Status, Tags, trackGlow } from '../components/ui'
 import { profile } from '../config/profile'
-import { projectFilters, projects } from '../config/projects'
+import { projectGroups, projects } from '../config/projects'
 import { href, projectHref } from '../lib/router'
 import type { Project } from '../types'
 
-function ProjectCard({ project }: { project: Project }) {
+const groups = projectGroups
+  .map((group) => ({ ...group, list: projects.filter((p) => p.group === group.id) }))
+  .filter((group) => group.list.length > 0)
+
+/** Tablets show the picture beside the text. On wide screens only a lead card does, and the others put it on top. */
+function ProjectCard({ project, lead }: { project: Project; lead: boolean }) {
   const image = project.images?.[0]
-  const large = project.featured
   return (
-    <article onPointerMove={trackGlow} className="glass glow group flex h-full flex-col overflow-hidden">
-      <div className={`relative overflow-hidden border-b border-line bg-[#0a1326] ${large ? 'h-44 sm:h-52' : 'h-44'}`}>
+    <article onPointerMove={trackGlow} className={`glass glow group flex h-full flex-col overflow-hidden md:grid ${lead ? 'md:grid-cols-2 lg:grid-cols-[1.35fr_1fr]' : 'md:grid-cols-2 lg:flex'}`}>
+      <div className={`grid shrink-0 items-center overflow-hidden border-b border-line bg-[#0a1326] md:border-r md:border-b-0 ${lead ? '' : 'lg:border-r-0 lg:border-b'}`}>
         {image ? (
-          <img src={href(image.src)} alt="" width={image.width} height={image.height} loading="lazy" className="h-full w-full object-cover object-top-left opacity-90 transition-transform duration-500 group-hover:scale-[1.04]" />
+          <img src={href(image.src)} alt="" width={image.width} height={image.height} loading="lazy" className={`aspect-video h-auto w-full object-top ${image.width / image.height > 16 / 9 ? 'object-contain' : 'object-cover'}`} />
         ) : (
-          <div className="grid h-full place-items-center bg-[radial-gradient(60%_90%_at_50%_100%,rgb(36_107_253/0.32),transparent)] px-5 sm:px-8"><FlowPicture steps={project.flow} /></div>
+          <div className="grid aspect-video place-items-center bg-[radial-gradient(60%_90%_at_50%_100%,rgb(36_107_253/0.32),transparent)] px-5 sm:px-8"><FlowPicture steps={project.flow} /></div>
         )}
       </div>
-      <div className="flex flex-1 flex-col p-6">
+      <div className={`flex flex-1 flex-col p-6 ${lead ? 'lg:justify-center lg:p-8 xl:p-10' : ''}`}>
         <Status {...project.status} />
-        <h3 className={`mt-3 ${large ? 'text-2xl' : 'text-xl'}`}>
+        <h4 className={`mt-3 text-2xl ${lead ? 'xl:text-4xl' : ''}`}>
           <Link href={projectHref(project.slug)} className="after:absolute after:inset-0 after:content-['']">{project.title}</Link>
-        </h3>
-        <p className="mt-2 text-muted">{project.tagline}</p>
-        <Tags items={large ? project.highlights : project.stack.slice(0, 4)} className="mt-5" />
-        <p aria-hidden="true" className="mt-auto flex items-center gap-2 pt-6 font-semibold text-[#8fdcff]">Read the case study <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" /></p>
+        </h4>
+        <p className={`mt-3 text-[#b7c5db] ${lead ? 'xl:text-lg' : ''}`}>{project.tagline}</p>
+        {lead && (
+          <ul className="mt-5 hidden gap-2 xl:grid">
+            {project.highlights.map((item) => <li key={item} className="flex items-start gap-3"><Check size={18} aria-hidden="true" className="mt-1 shrink-0 text-cyan" />{item}</li>)}
+          </ul>
+        )}
+        <Tags items={project.stack.slice(0, lead ? 6 : 4)} className="mt-5" />
+        <p aria-hidden="true" className={`flex items-center gap-2 pt-6 font-semibold text-[#8fdcff] ${lead ? '' : 'mt-auto'}`}>Read the case study <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" /></p>
       </div>
     </article>
   )
 }
 
-export function Projects() {
-  const [filter, setFilter] = useState<(typeof projectFilters)[number]['id']>('all')
-  const list = projects.filter((p) => filter === 'all' || p.categories.includes(filter))
+/** Rows of three on wide screens. Projects left over go first and get a wider row: one fills it, two share it. */
+function ProjectGrid({ list }: { list: Project[] }) {
+  const over = list.length % 3
   return (
-    <Section id="projects" nav="projects" title="Featured Projects" intro="Client work, platforms and live apps. Each one opens a case study, and the label says whether it is live, open source or still being built.">
-      <Reveal className="mb-8 flex flex-wrap items-center justify-between gap-4">
-        <div role="group" aria-label="Filter projects" className="flex flex-wrap gap-2">
-          {projectFilters.map(({ id, label }) => (
-            <button key={id} type="button" aria-pressed={filter === id} onClick={() => setFilter(id)} className={`min-h-11 rounded-xl border px-4 text-sm font-medium transition-colors ${filter === id ? 'border-blue bg-blue/25 text-text' : 'border-line text-muted hover:border-cyan hover:text-text'}`}>{label}</button>
+    <ul className="grid gap-6 lg:grid-cols-6">
+      {list.map((project, i) => (
+        <li key={project.slug} className={`min-w-0 ${i >= over ? 'lg:col-span-2' : over === 1 ? 'lg:col-span-6' : 'lg:col-span-3'}`}>
+          <Reveal className="h-full" delay={i < over ? 0 : ((i - over) % 3) * 0.07}><ProjectCard project={project} lead={over === 1 && i === 0} /></Reveal>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+export function Projects() {
+  return (
+    <Section id="projects" nav="projects" title="Projects" intro="Platforms, reports and apps that I built. Open one to read the problem, how it works and what it does today.">
+      <Reveal className="flex flex-wrap items-center justify-between gap-4">
+        <nav aria-label="Project groups" className="flex flex-wrap gap-2">
+          {groups.map(({ id, title, list }) => (
+            <Link key={id} href={href(`#projects-${id}`)} className="flex min-h-11 items-center gap-2.5 rounded-xl border border-line px-4 text-sm font-medium text-muted transition-colors hover:border-cyan hover:text-text">{title}<span className="font-mono text-[#8fdcff]">{list.length}</span></Link>
           ))}
-        </div>
+        </nav>
         <a href={profile.github} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center gap-2 font-medium text-[#8fdcff] hover:text-white"><GitHubIcon size={18} /> All repositories</a>
       </Reveal>
-      <p className="sr-only" role="status">{list.length} projects shown</p>
-      <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-12">
-        <AnimatePresence mode="popLayout" initial={false}>
-          {list.map((project, i) => (
-            <m.li
-              key={project.slug}
-              layout
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '0px 0px -40px 0px' }}
-              exit={{ opacity: 0, scale: 0.96 }}
-              transition={{ duration: 0.5, delay: (i % 3) * 0.07, ease: [0.22, 1, 0.36, 1] }}
-              className={`min-w-0 ${project.featured ? 'lg:col-span-6' : 'lg:col-span-4 xl:col-span-3'}`}
-            >
-              <ProjectCard project={project} />
-            </m.li>
-          ))}
-        </AnimatePresence>
-      </ul>
+      {groups.map(({ id, title, text, list }) => (
+        <section key={id} id={`projects-${id}`} aria-labelledby={`projects-${id}-title`} className="mt-10 border-t border-line pt-10 md:mt-14 md:pt-12">
+          <Reveal className="mb-7 flex flex-col gap-x-6 gap-y-2 md:flex-row md:items-baseline md:justify-between">
+            <h3 id={`projects-${id}-title`} className="shrink-0 text-3xl">{title}</h3>
+            <p className="text-muted">{text}</p>
+          </Reveal>
+          <ProjectGrid list={list} />
+        </section>
+      ))}
     </Section>
   )
 }

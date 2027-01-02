@@ -6,9 +6,6 @@ const fraud = { label: 'Fraud detection', slug: 'fraud-detection' }
 const bi360 = { label: 'Business Insights 360', slug: 'business-insights-360' }
 const adf = { label: 'Azure Data Factory pipelines', slug: 'adf-pipelines' }
 const pitch = { label: 'PitchXI', slug: 'pitchxi' }
-const shop = { label: 'ShopSphere', slug: 'shopsphere' }
-const banking = { label: 'Banking BI', slug: 'banking-bi' }
-const health = { label: 'Healthcare analytics', slug: 'healthcare-analytics' }
 const kpmg = { label: 'KPMG' }
 const cognizant = { label: 'Cognizant' }
 const happay = { label: 'Happay' }
@@ -25,7 +22,7 @@ export const skillCategories: SkillCategory[] = [
   {
     id: 'de', name: 'Data Engineering', x: 50, y: 24, color: '#246BFD',
     skills: [
-      { name: 'Databricks', x: 38, y: 7, related: ['PySpark', 'Python', 'Power BI', 'ETL'], usedIn: [veyro, c360, fraud, shop] },
+      { name: 'Databricks', x: 38, y: 7, related: ['PySpark', 'Python', 'Power BI', 'ETL'], usedIn: [veyro, c360, fraud] },
       { name: 'Microsoft Fabric', x: 53, y: 5, related: ['Power BI', 'PySpark', 'ETL'], usedIn: [kpmg] },
       { name: 'PySpark', x: 65, y: 16, related: ['Databricks', 'Python', 'Microsoft Fabric'], usedIn: [kpmg, veyro, c360, fraud] },
       { name: 'Delta Lake', x: 52, y: 37, related: ['Databricks', 'PySpark'], usedIn: [veyro, c360, fraud] },
@@ -37,10 +34,10 @@ export const skillCategories: SkillCategory[] = [
   {
     id: 'db', name: 'Database', x: 80, y: 31, color: '#8B5CF6',
     skills: [
-      { name: 'SQL Server', x: 78, y: 9, related: ['T-SQL', 'SSIS', 'Schema Design', 'Azure Data Factory'], usedIn: [kpmg, banking] },
-      { name: 'Oracle', x: 92, y: 15, related: ['PL/SQL'], usedIn: [kpmg, banking] },
+      { name: 'SQL Server', x: 78, y: 9, related: ['T-SQL', 'SSIS', 'Schema Design', 'Azure Data Factory'], usedIn: [kpmg, cognizant] },
+      { name: 'Oracle', x: 92, y: 15, related: ['PL/SQL'], usedIn: [kpmg] },
       { name: 'MySQL', x: 94, y: 31, related: ['Schema Design'], usedIn: [bi360] },
-      { name: 'T-SQL', x: 91, y: 46, related: ['SQL Server'], usedIn: [cognizant, happay, health] },
+      { name: 'T-SQL', x: 91, y: 46, related: ['SQL Server'], usedIn: [cognizant, happay] },
       { name: 'PL/SQL', x: 77, y: 48, related: ['Oracle'], usedIn: [] },
     ],
   },

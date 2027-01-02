@@ -46,7 +46,7 @@ export const Tags = ({ items, className = '' }: { items: string[]; className?: s
   </ul>
 )
 
-const tones: Record<StatusTone, string> = { live: '#34d399', open: '#00d5ff', work: '#a78bfa', progress: '#fbbf24' }
+const tones: Record<StatusTone, string> = { live: '#34d399', open: '#00d5ff' }
 
 export const Status = ({ label, tone }: { label: string; tone: StatusTone }) => (
   <span className="inline-flex items-center gap-2 text-sm text-muted">

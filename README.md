@@ -37,7 +37,7 @@ All text and links are in `src/config/`. The pages read from these files.
 | `architecture.ts` | The stages of the data engineering lifecycle |
 | `achievements.ts` | Figures and certifications |
 
-**Add a project:** copy an entry in `projects.ts`, give it a new `slug`, and put its pictures in `public/images/`. Its page, its preview for social media and its sitemap entry are made by the build.
+**Add a project:** copy an entry in `projects.ts`, give it a new `slug`, choose its `group` (Data Engineering, Power BI, or AI and Apps), and put its pictures in `public/images/`. Its page, its preview for social media and its sitemap entry are made by the build.
 
 **Resume:** `npm run resume` writes `public/resume/Pavan-Kumar-Resume.pdf` from these files. It leaves out the phone number because the file is public. To use your own PDF, replace that file.
 
