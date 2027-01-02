@@ -2,7 +2,7 @@
 
 The source of my portfolio site: <https://pavankumarm1998.github.io/PavanKumar-Portfolio/>
 
-It shows my experience, skills and projects, with an interactive 3D scene, a skill network, a walk through the data engineering lifecycle, and a case study page for every project.
+It shows my experience, skills and projects, with an interactive 3D scene, skills in groups that show what works together, a walk through the data engineering lifecycle, and a case study page for every project.
 
 Built with React, TypeScript, Vite, Tailwind CSS, Framer Motion, React Three Fiber (Three.js), Recharts and Lucide.
 
@@ -32,7 +32,7 @@ All text and links are in `src/config/`. The pages read from these files.
 | --- | --- |
 | `profile.ts` | Name, role, links, availability, hero and About text, resume path, contact form address |
 | `experience.ts` | Employers, titles, dates and contributions |
-| `skills.ts` | The skill network: categories, skills, connections and where each one is used |
+| `skills.ts` | Skill groups, skills, what each one works with and where it is used |
 | `projects.ts` | Project cards and case studies |
 | `architecture.ts` | The stages of the data engineering lifecycle |
 | `achievements.ts` | Figures and certifications |
