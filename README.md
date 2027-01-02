@@ -41,10 +41,13 @@ Personal-Portfolio/
 ├── style-gold.css                    # Alternate gold-themed stylesheet variant
 ├── style-original.css                # Baseline backup stylesheet
 ├── app.js                            # Interactive logic, scroll animations, and project modals
-├── fraud_detection_architecture.png  # Real-Time Fraud & Anomaly Detection Lakehouse Architecture
-├── customer_cdc_architecture.png     # Customer 360 Lakehouse CDC & SCD Type 2 Architecture
-├── veyro_architecture.png            # Veyro Databricks-only Architecture diagram
-├── adf_pipeline_architecture.png     # Azure Data Factory ELT Architecture diagram
+├── veyro_data_engineering.webp       # Veyro data engineering pipeline
+├── veyro_web_app.webp                # Veyro booking page
+├── fraud_detection_architecture.webp # Fraud detection pipeline and model
+├── fraud_decision.webp               # Fraud detection test result
+├── fraud_web_page.webp               # Fraud detection test page
+├── customer_360_architecture.webp    # Customer 360 change data capture pipeline
+├── adf_pipeline_architecture.webp    # Azure Data Factory pipelines
 ├── pitchxi_home.png                  # PitchXI screenshot
 ├── cookgenie_screens.jpg             # CookGenie screenshots
 ├── farmconnect_overview.png          # FarmConnect AI feature overview

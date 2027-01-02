@@ -1385,6 +1385,17 @@ button {
     margin-bottom: 12px;
 }
 
+.modal-header-section .modal-badge-row {
+    min-height: 40px;
+    padding-right: 48px;
+}
+
+.modal-tool-icon img {
+    display: block;
+    width: auto;
+    height: 40px;
+}
+
 .modal-project-badge {
     font-size: 0.75rem;
     font-weight: 700;
@@ -1414,6 +1425,63 @@ button {
     font-size: 0.95rem;
     color: var(--text-muted);
     white-space: pre-line;
+}
+
+.modal-powerbi-section {
+    margin-bottom: 32px;
+}
+
+.modal-summary {
+    font-size: 1.05rem;
+    color: var(--text-main);
+    line-height: 1.6;
+    max-width: 780px;
+    margin-bottom: 28px;
+}
+
+.modal-list {
+    display: grid;
+    gap: 8px;
+    padding-left: 20px;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+ul.modal-list {
+    list-style: disc;
+}
+
+ol.modal-list {
+    list-style: decimal;
+}
+
+.modal-list li::marker {
+    color: var(--color-primary);
+    font-weight: 700;
+}
+
+.modal-list strong, .modal-details-text strong {
+    color: var(--text-main);
+}
+
+.modal-diagram {
+    margin: 0 0 32px;
+    border-radius: var(--border-radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--border-light);
+}
+
+.modal-diagram img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.modal-diagram figcaption {
+    padding: 12px 16px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
 }
 
 .modal-tools-list {
