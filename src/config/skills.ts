@@ -28,6 +28,7 @@ export const skillCategories: SkillCategory[] = [
       { name: 'Databricks', x: 38, y: 7, related: ['PySpark', 'Python', 'Power BI', 'ETL'], usedIn: [veyro, c360, fraud, shop] },
       { name: 'Microsoft Fabric', x: 53, y: 5, related: ['Power BI', 'PySpark', 'ETL'], usedIn: [kpmg] },
       { name: 'PySpark', x: 65, y: 16, related: ['Databricks', 'Python', 'Microsoft Fabric'], usedIn: [kpmg, veyro, c360, fraud] },
+      { name: 'Delta Lake', x: 52, y: 37, related: ['Databricks', 'PySpark'], usedIn: [veyro, c360, fraud] },
       { name: 'Azure Data Factory', x: 37, y: 38, related: ['ETL', 'SQL Server'], usedIn: [kpmg, cognizant, adf] },
       { name: 'SSIS', x: 34, y: 22, related: ['ETL', 'SQL Server'], usedIn: [] },
       { name: 'ETL', x: 63, y: 38, related: ['Databricks', 'SSIS', 'Azure Data Factory', 'Microsoft Fabric'], usedIn: [cognizant, veyro, c360, adf] },
@@ -56,6 +57,7 @@ export const skillCategories: SkillCategory[] = [
     skills: [
       { name: 'Python', x: 40, y: 92, related: ['Pandas', 'NumPy', 'PySpark', 'Databricks'], usedIn: [kpmg, cognizant, veyro, fraud, pitch] },
       { name: 'Pandas', x: 54, y: 94, related: ['Python', 'NumPy'], usedIn: [cognizant] },
+      { name: 'FastAPI', x: 36, y: 79, related: ['Python', 'Databricks'], usedIn: [veyro, fraud] },
       { name: 'NumPy', x: 65, y: 83, related: ['Python', 'Pandas'], usedIn: [cognizant] },
     ],
   },
@@ -64,6 +66,7 @@ export const skillCategories: SkillCategory[] = [
     skills: [
       { name: 'ChatGPT', x: 92, y: 60, related: ['Claude'], usedIn: [] },
       { name: 'Claude', x: 94, y: 76, related: ['ChatGPT', 'VS Code'], usedIn: [] },
+      { name: 'MLflow', x: 66, y: 62, related: ['Databricks', 'Python'], usedIn: [fraud] },
       { name: 'GitHub', x: 87, y: 91, related: ['VS Code'], usedIn: [kpmg, veyro, c360, fraud, pitch] },
       { name: 'VS Code', x: 75, y: 92, related: ['GitHub', 'Claude', 'Python'], usedIn: [] },
     ],

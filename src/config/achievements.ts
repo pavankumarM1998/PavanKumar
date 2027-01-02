@@ -11,9 +11,9 @@ export const metrics: Metric[] = [
 ]
 
 export const certifications: Certification[] = [
-  { name: 'Fabric Data Engineer Associate', issuer: 'Microsoft', code: 'DP-700', href: 'https://learn.microsoft.com/credentials/certifications/fabric-data-engineer-associate/' },
-  { name: 'Power BI Data Analyst Associate', issuer: 'Microsoft', code: 'PL-300', href: 'https://learn.microsoft.com/credentials/certifications/data-analyst-associate/' },
-  { name: 'Power BI Data Analytics for All Levels 3.0', issuer: 'Codebasics', code: 'CB-49-579515', href: 'https://codebasics.io/certificate/CB-49-579515' },
-  { name: 'SQL Beginner to Advanced', issuer: 'Codebasics', code: 'CB-50-579515', href: 'https://codebasics.io/certificate/CB-50-579515' },
-  { name: 'Excel: Mother of Business Intelligence', issuer: 'Codebasics', code: 'CB-51-579515', href: 'https://codebasics.io/certificate/CB-51-579515' },
+  { name: 'Fabric Data Engineer Associate', issuer: 'Microsoft', code: 'DP-700', covers: 'Loading and transforming data in Microsoft Fabric, running pipelines, and keeping them secure and fast.', href: 'https://learn.microsoft.com/credentials/certifications/fabric-data-engineer-associate/' },
+  { name: 'Power BI Data Analyst Associate', issuer: 'Microsoft', code: 'PL-300', covers: 'Preparing data, modeling it, building reports and keeping them secure.', href: 'https://learn.microsoft.com/credentials/certifications/data-analyst-associate/' },
+  { name: 'Power BI Data Analytics for All Levels 3.0', issuer: 'Codebasics', code: 'CB-49-579515', covers: 'Cleaning data, building the data model, writing DAX measures and designing dashboards.', href: 'https://codebasics.io/certificate/CB-49-579515' },
+  { name: 'SQL Beginner to Advanced', issuer: 'Codebasics', code: 'CB-50-579515', covers: 'Joins, window functions, stored procedures and faster queries.', href: 'https://codebasics.io/certificate/CB-50-579515' },
+  { name: 'Excel: Mother of Business Intelligence', issuer: 'Codebasics', code: 'CB-51-579515', covers: 'Cleaning data, pivot tables, Power Query and reports that refresh.', href: 'https://codebasics.io/certificate/CB-51-579515' },
 ]

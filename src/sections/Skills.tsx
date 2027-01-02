@@ -48,7 +48,7 @@ export function Skills() {
       <Reveal>
         <div className="glass overflow-hidden">
           {/* Wide screens: one connected network */}
-          <div className="relative hidden aspect-[1160/590] lg:block">
+          <div className="relative hidden aspect-[1160/590] xl:block">
             <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 h-full w-full" aria-hidden="true">
               {skillCategories.map((c) => (
                 <g key={c.id} style={{ opacity: shown(c.id) ? 1 : 0.15, transition: 'opacity .3s' }}>
@@ -77,8 +77,8 @@ export function Skills() {
               )
             })}
           </div>
-          {/* Phones and tablets: the same nodes, grouped */}
-          <div className="grid gap-px bg-line sm:grid-cols-2 lg:hidden">
+          {/* Phones, tablets and small laptops: the same nodes, grouped */}
+          <div className="grid gap-px bg-line sm:grid-cols-2 lg:grid-cols-3 xl:hidden">
             {skillCategories.filter((c) => shown(c.id)).map((c) => (
               <div key={c.id} className="bg-[#0d1830] p-5">
                 <h3 className="flex items-center gap-2.5 text-base"><span className="size-2 rounded-full" style={{ background: c.color }} />{c.name}</h3>

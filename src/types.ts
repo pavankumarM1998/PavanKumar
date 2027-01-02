@@ -93,5 +93,7 @@ export interface Certification {
   name: string
   issuer: string
   code: string
+  /** What the exam or course covers, in one sentence. */
+  covers: string
   href: string
 }

@@ -38,7 +38,7 @@ export function Achievements() {
             <li key={cert.code} className={i < 2 ? 'lg:col-span-3' : 'lg:col-span-2 md:last:col-span-2'}>
               <a href={cert.href} target="_blank" rel="noopener noreferrer" className="glass flex h-full items-center gap-4 p-4 pr-5 transition-colors hover:border-cyan">
                 <BadgeCheck aria-hidden="true" className={`shrink-0 ${i < 2 ? 'text-cyan' : 'text-[#a78bfa]'}`} />
-                <span className="flex-1"><strong className="block leading-snug font-semibold">{cert.name}</strong><span className="text-sm text-muted">{cert.issuer}, {cert.code}</span></span>
+                <span className="flex-1"><strong className="block leading-snug font-semibold">{cert.name}</strong><span className="text-sm text-muted">{cert.issuer}, {cert.code}</span><span className="mt-2 block text-sm text-[#c3d0e4]">{cert.covers}</span></span>
                 <ArrowUpRight size={18} aria-hidden="true" className="shrink-0 text-muted" />
               </a>
             </li>
