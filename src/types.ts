@@ -55,6 +55,9 @@ export interface Role {
 
 export interface Skill {
   name: string
+  /** Position in the desktop network, in percent of its width and height. */
+  x: number
+  y: number
   related: string[]
   usedIn: { label: string; slug?: string }[]
 }
@@ -62,6 +65,8 @@ export interface Skill {
 export interface SkillCategory {
   id: string
   name: string
+  x: number
+  y: number
   color: string
   skills: Skill[]
 }
