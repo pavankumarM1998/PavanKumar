@@ -19,7 +19,7 @@ This web application features a modern, responsive user interface designed with 
 - **About Me**: Professional background spanning 7+ years in consulting and healthcare data analytics, highlighting core competencies and quantifiable statistics.
 - **Skills & Tools**: Grid display of capabilities across Databases & SQL (MS SQL Server, Azure SQL), ETL Pipelines (ADF, Databricks, Microsoft Fabric), BI Tools (Power BI, DAX), and Languages (Python, Pandas, NumPy).
 - **Professional Experience**: Interactive vertical timeline detailing achievements and roles at **KPMG**, **Cognizant**, and **Happay**.
-- **Projects Showcase**: Interactive portfolio cards with detailed modal views for data pipelines, BI dashboards, and analytics models.
+- **Projects Showcase**: Interactive portfolio cards with detailed modal views for data pipelines, BI dashboards, and web and mobile apps (Veyro, PitchXI, CookGenie, FarmConnect AI and more).
 - **Contact**: Direct email and LinkedIn details.
 
 ---
@@ -43,8 +43,11 @@ Personal-Portfolio/
 ├── app.js                            # Interactive logic, scroll animations, and project modals
 ├── fraud_detection_architecture.png  # Real-Time Fraud & Anomaly Detection Lakehouse Architecture
 ├── customer_cdc_architecture.png     # Customer 360 Lakehouse CDC & SCD Type 2 Architecture
-├── veyro_architecture.png            # Veyro Streaming Architecture diagram
+├── veyro_architecture.png            # Veyro Databricks-only Architecture diagram
 ├── adf_pipeline_architecture.png     # Azure Data Factory ELT Architecture diagram
+├── pitchxi_home.png                  # PitchXI screenshot
+├── cookgenie_screens.jpg             # CookGenie screenshots
+├── farmconnect_overview.png          # FarmConnect AI feature overview
 └── README.md                         # Project documentation
 ```
 

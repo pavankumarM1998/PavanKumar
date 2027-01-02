@@ -722,6 +722,11 @@ button {
 .project-card:nth-child(5) .project-icon-box { background: #ffe4e6; color: #e11d48; }
 .project-card:nth-child(6) .project-icon-box { background: #e0f2fe; color: #0284c7; }
 .project-card:nth-child(7) .project-icon-box { background: #e0e7ff; color: #4f46e5; }
+.project-card:nth-child(8) .project-icon-box { background: #ffedd5; color: #c2410c; }
+.project-card:nth-child(9) .project-icon-box { background: #dcfce7; color: #15803d; }
+.project-card:nth-child(10) .project-icon-box { background: #cffafe; color: #0e7490; }
+.project-card:nth-child(11) .project-icon-box { background: #fef9c3; color: #a16207; }
+.project-card:nth-child(12) .project-icon-box { background: #f1f5f9; color: #475569; }
 
 .project-title {
     font-family: var(--font-heading);
@@ -1428,6 +1433,7 @@ button {
 
 .modal-links-row {
     display: flex;
+    flex-wrap: wrap;
     gap: 12px;
     margin-top: 24px;
 }
@@ -1440,6 +1446,11 @@ button {
     border-radius: var(--border-radius-md);
     font-weight: 600;
     font-size: 0.9rem;
+}
+
+.modal-btn-link.live {
+    background: var(--color-primary);
+    color: #ffffff;
 }
 
 .modal-btn-link.github {
@@ -1605,6 +1616,10 @@ button {
 @media (max-width: 992px) {
     .hero-grid, .about-tech-split, .contact-grid, .modal-grid {
         grid-template-columns: 1fr;
+    }
+    /* Wide architecture diagrams scroll inside the pop-up instead of stretching it */
+    .modal-info-col, .modal-visuals-col {
+        min-width: 0;
     }
     .stats-bar-grid, .projects-grid, .skills-grid {
         grid-template-columns: repeat(2, 1fr);

@@ -135,17 +135,17 @@ document.addEventListener('DOMContentLoaded', () => {
             powerbi: ""
         },
         {
-            badge: "Streaming Ingestion & ETL",
+            badge: "Databricks & Power BI",
             toolIcon: '<i class="bi bi-car-front-fill" style="font-size: 24px; color: var(--color-primary);"></i>',
-            title: "Veyro: End-to-End Real-Time Stream-to-Report Data Engineering Pipeline",
-            domain: "Real-Time Data Engineering",
-            desc: "A personal real-time analytics project that simulates ride-booking events, ingests streaming data through Azure Event Hubs, processes it using a Medallion Architecture in Azure Databricks, and delivers live business insights via Power BI DirectQuery dashboards.",
-            details: "<strong>🚀 Project Summary</strong><br>A personal real-time analytics project that simulates ride-booking events, ingests streaming data through Azure Event Hubs, processes it using a Medallion Architecture in Azure Databricks, and delivers live business insights via Power BI DirectQuery dashboards.<br><br><strong>📊 System Architecture</strong><br><pre style='background: #1e1e24; color: #abb2bf; padding: 12px; border-radius: 6px; font-family: monospace; font-size: 0.85rem; line-height: 1.4; overflow-x: auto; margin: 8px 0;'>FastAPI Event Simulator\n          │\n          ▼\nAzure Event Hubs\n          │\n          ▼\nAzure Databricks Streaming (Bronze → Silver → Gold Delta Lake)\n          │\n          ▼\nDatabricks SQL Warehouse\n          │\n          ▼\nPower BI DirectQuery Dashboard</pre><br><strong>✨ Key Features</strong><br>• Built a real-time event-driven data pipeline using Azure cloud services.<br>• Simulated live ride-booking events with dynamic fare calculation and GPS coordinates.<br>• Streamed booking events with low-latency ingestion using Azure Event Hubs.<br>• Implemented Bronze, Silver, and Gold Medallion Architecture using PySpark Structured Streaming.<br>• Applied schema validation, watermarking, deduplication, and data quality transformations.<br>• Designed a denormalized One Big Table (OBT) for optimized BI reporting.<br>• Programmatically generated a 4-tab Power BI semantic model and visual layout (.pbip format) using agentic skills (powerbi-connect, powerbi-datamodelling, powerbi-reporting, powerbi-beautify).<br>• Deployed the complete solution using Firebase Hosting and Cloud Functions.<br><br><strong>📈 Dashboard KPIs</strong><br>• Total Rides & Total Revenue<br>• Average Fare & Tips<br>• Driver Ratings & Passenger Insights<br>• Cancellation Rate & Reasons<br>• Vehicle & Payment Type Performance<br>• City-wise Ride Distribution<br><br><strong>💡 Engineering Highlights</strong><br>• Real-Time Streaming Architecture & Event-Driven Processing<br>• Medallion (Bronze–Silver–Gold) Data Lake Design with Delta Lake Storage<br>• Structured Streaming with Watermarking (15-min duplicate filtering)<br>• DirectQuery-Based Analytics for live visualization<br>• Serverless Deployment on Firebase Cloud Functions<br><br><strong>📌 Project Outcome</strong><br>• Delivered near real-time analytics from event generation to visualization.<br>• Built a scalable and modular data engineering solution using modern Azure services.<br>• Optimized analytical reporting with a denormalized serving layer and DirectQuery for low-latency dashboards.",
+            title: "Veyro: Real-Time Ride Analytics on Databricks",
+            domain: "Data Engineering & Ride Analytics",
+            desc: "A personal data engineering project for a fictional ride-hailing company. A ride booked in a web app is loaded, cleaned, checked and added to the reporting tables in about two minutes, and everything runs inside Databricks. All ride data is simulated.",
+            details: "<strong>📊 System Architecture</strong><br><pre style='background: #1e1e24; color: #abb2bf; padding: 12px; border-radius: 6px; font-family: monospace; font-size: 0.85rem; line-height: 1.4; overflow-x: auto; margin: 8px 0;'>Web app bookings + 2,000 past rides (JSON)\n          │\n          ▼\nBronze: raw data, loaded by Auto Loader\n          │\n          ▼\nSilver: cleaned, with repeats removed\n          │\n          ▼\nGold: star schema and reporting views\n          │\n          ▼\nReconciliation: 24 checks\n          │\n          ▼\nPower BI report + Genie chat</pre><strong>✨ Key Features</strong><br>• A Databricks job starts by itself when a new booking file arrives.<br>• Live bookings and 2,000 past rides are combined in the same tables.<br>• 24 reconciliation checks run every time, and the job fails if the layers do not match.<br>• City changes are kept as history (SCD Type 2).<br>• Unreadable bookings are set aside with their original text.<br>• Every notebook cell can be run again without errors or double counting.<br>• The job, its trigger and the chat are deployed as code with Databricks Asset Bundles.<br><br><strong>💬 Chat With the Data</strong><br>• A Genie chat answers questions in plain English and shows the SQL it used.<br>• It reads a view with no personal details, and is tested with 20 benchmark questions.<br><br><strong>🧪 Test Results</strong><br>• Two bookings made in the web app reached the gold tables in 2 minutes 12 seconds.<br>• One ride deleted from gold was caught by 5 checks.<br>• Moving $10 between two rides, which keeps the total equal, was caught by the ride-by-ride check.<br><br><strong>📈 Power BI Report</strong><br>• Four pages: Executive Overview, Trips & Bookings, Driver & Vehicle Performance, and Passenger & Financial Insights.<br>• The report uses import mode, so the published copy is a snapshot until it is refreshed.",
             github: "https://github.com/pavankumarM1998/Veyro-Databricks-project",
             linkedin: "",
-            tech: ["Python", "PySpark", "SQL", "FastAPI", "Azure Event Hubs", "Azure Databricks", "Azure Data Factory", "Delta Lake", "Power BI", "DAX", "TMDL", "Firebase"],
+            tech: ["Databricks", "PySpark", "Spark SQL", "Auto Loader", "Delta Lake", "Unity Catalog", "Asset Bundles", "Genie", "FastAPI", "Power BI", "DAX"],
             screenshots: [
-                { url: "veyro_architecture.png", caption: "Veyro Real-Time Streaming Data Pipeline Architecture Flow" }
+                { url: "veyro_architecture.png", caption: "Bookings and past rides flow through bronze, silver and gold in Databricks to Power BI and a Genie chat" }
             ],
             youtube: "",
             powerbi: "https://app.powerbi.com/view?r=eyJrIjoiYmY2MmVmNGEtNDY0NC00MWQxLWJkOTctYzY5MzhjNTJhNTBlIiwidCI6ImM2ZTU0OWIzLTVmNDUtNDAzMi1hYWU5LWQ0MjQ0ZGM1YjJjNCJ9"
@@ -247,6 +247,60 @@ document.addEventListener('DOMContentLoaded', () => {
             screenshots: [
                 { url: "https://images.codebasics.io/filters:format(webp)/fit-in/650x650/uploads/learner-portfolio/projects/screenshot/579515/68b3dfb7533a6/6bbd1e8fe4.png", caption: "Customer Performance Report: Provides net sales performance of each customer across years" },
                 { url: "https://images.codebasics.io/filters:format(webp)/fit-in/650x650/uploads/learner-portfolio/projects/screenshot/579515/68b3dfb765227/fbdbde466f.png", caption: "Market performance vs Target report across years: Enables stakeholders to assess the country's performance and compare it to set targets." }
+            ],
+            youtube: "",
+            powerbi: ""
+        },
+        {
+            badge: "Web App",
+            toolIcon: '<i class="bi bi-people-fill" style="font-size: 24px; color: var(--color-primary);"></i>',
+            title: "PitchXI: IPL Squad Builder",
+            domain: "Sports & Fan Apps",
+            desc: "A web app to build and share an IPL playing XI. It also has player cards, prices, squad changes, fixtures, results and a points table for the current season.",
+            details: "<strong>✨ Key Features</strong><br>• Pick a team and tap, click or drag players into the XI, with an impact player, a captain and at most 4 overseas players.<br>• Share the team as a picture or as text.<br>• Build a fantasy XI from both sides of a match, and vote for the winner.<br>• Sign in with Google, email or as a guest to save squads.<br><br><strong>⚙️ Automated Data Updates</strong><br>• A Python job on GitHub Actions runs three times a day.<br>• It reads public Wikipedia pages for squads, fixtures and results, and updates the live database.<br>• If a page is missing or incomplete, the stored data stays as it was.<br><br>This is a fan project. It is not connected with the IPL, the BCCI or any team.",
+            live: "https://pitchxi.web.app",
+            liveLabel: "Open PitchXI",
+            github: "https://github.com/pavankumarM1998/IPL-Selection-Application",
+            linkedin: "",
+            tech: ["JavaScript", "HTML5", "CSS3", "Firebase Hosting", "Firebase Authentication", "Realtime Database", "Python", "GitHub Actions"],
+            screenshots: [
+                { url: "pitchxi_home.png", caption: "Teams page for the IPL 2027 season, with badges drawn for this site" }
+            ],
+            youtube: "",
+            powerbi: ""
+        },
+        {
+            badge: "Mobile & Web App",
+            toolIcon: '<i class="bi bi-egg-fried" style="font-size: 24px; color: var(--color-primary);"></i>',
+            title: "CookGenie: Indian Kitchen App",
+            domain: "Food & Home",
+            desc: "A kitchen app for Indian homes in English, Telugu, Hindi, Tamil and Kannada. It knows what is in the kitchen, suggests what to cook before food goes bad, plans the week and lists only what needs buying.",
+            details: "<strong>✨ Key Features</strong><br>• 556 dishes from 17 regions of India, each with a photo and step-by-step cooking.<br>• A weekly meal plan based on the pantry, diet, allergies and festivals.<br>• A shopping list with only what the plan needs and the kitchen does not have.<br>• Food can be added by typing, by voice or by scanning a barcode.<br>• Works offline, and needs no account.<br><br><strong>🤖 Genie Assistant</strong><br>• Answers common cooking questions inside the app, without internet.<br>• A small Cloudflare server runs AI models that write new recipes and read photos of the fridge.<br><br><strong>📱 Where It Runs</strong><br>• One Flutter codebase for Android and the web.",
+            live: "https://cookgenie.pages.dev",
+            liveLabel: "Open CookGenie",
+            github: "https://github.com/pavankumarM1998/Smartkichen/tree/feature/cookgenie",
+            linkedin: "",
+            tech: ["Flutter", "Dart", "Firebase Authentication", "Cloudflare Pages", "Cloudflare D1", "Workers AI"],
+            screenshots: [
+                { url: "cookgenie_screens.jpg", caption: "Kitchen, Cook, regions and a recipe in the app" }
+            ],
+            youtube: "",
+            powerbi: ""
+        },
+        {
+            badge: "Android App",
+            toolIcon: '<i class="bi bi-flower1" style="font-size: 24px; color: var(--color-primary);"></i>',
+            title: "FarmConnect AI",
+            domain: "Agriculture",
+            desc: "An Android app that connects farmers, crop buyers and transporters in India. It is free, has no ads, and is open for testing.",
+            details: "<strong>👩‍🌾 For Farmers</strong><br>• Check mandi prices by crop and place, from data.gov.in.<br>• Get crop suggestions for the area and season.<br>• Ask an AI chat about crops, or send a crop photo.<br>• List crops for sale, accept bids, and keep farm records.<br><br><strong>🛒 For Buyers</strong><br>• Search crops for sale, place bids, and compare transport rates.<br><br><strong>🚚 For Transporters</strong><br>• See loads that need transport, send a rate, and update pickup and delivery.<br><br>The app works in English, Telugu, Hindi, Tamil and Kannada, though some text is still in English. This is a test version, and its source code is not public.",
+            live: "https://github.com/pavankumarM1998/farmconnect-ai-download",
+            liveLabel: "Get the Android App",
+            github: "",
+            linkedin: "",
+            tech: ["Android", "Kotlin", "Jetpack Compose", "Room", "Firebase", "Cloudflare Workers", "Generative AI"],
+            screenshots: [
+                { url: "farmconnect_overview.png", caption: "What farmers, buyers and transporters can do in the app" }
             ],
             youtube: "",
             powerbi: ""
@@ -359,6 +413,9 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         let linksHtml = '';
+        if (project.live) {
+            linksHtml += `<a href="${project.live}" target="_blank" rel="noopener noreferrer" class="modal-btn-link live"><i class="bi bi-box-arrow-up-right"></i> ${project.liveLabel}</a>`;
+        }
         if (project.github) {
             linksHtml += `<a href="${project.github}" target="_blank" rel="noopener noreferrer" class="modal-btn-link github"><i class="bi bi-github"></i> GitHub Repository</a>`;
         }
@@ -425,7 +482,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
                     <div class="modal-details-section">
                         <h4>Project Details</h4>
-                        <p class="modal-details-text">${project.details}</p>
+                        <div class="modal-details-text">${project.details}</div>
                     </div>
 
                     <div class="modal-tools-section">
