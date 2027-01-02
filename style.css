@@ -1115,6 +1115,10 @@ button {
     border: 1px solid rgba(5, 150, 105, 0.2);
 }
 
+.cert-date, .cert-issuer-badge, .cert-view-link {
+    white-space: nowrap;
+}
+
 .cert-date {
     font-size: 0.8rem;
     font-weight: 700;
@@ -1237,6 +1241,7 @@ button {
     background: var(--color-primary-light);
     color: var(--color-primary);
     display: flex;
+    flex-shrink: 0;
     align-items: center;
     justify-content: center;
     font-size: 1.2rem;
@@ -1683,7 +1688,7 @@ ol.modal-list {
 /* RESPONSIVE DESIGN */
 @media (max-width: 992px) {
     .hero-grid, .about-tech-split, .contact-grid, .modal-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
     /* Wide architecture diagrams scroll inside the pop-up instead of stretching it */
     .modal-info-col, .modal-visuals-col {
@@ -1724,6 +1729,16 @@ ol.modal-list {
     }
     .stats-bar-grid, .projects-grid, .skills-grid {
         grid-template-columns: 1fr;
+    }
+    .about-card-box, .tech-stack-box, .contact-info-panel, .cert-card {
+        padding: 24px;
+    }
+    .tech-grid {
+        gap: 12px;
+    }
+    .tech-item-card {
+        padding: 12px 14px;
+        gap: 10px;
     }
     .hero-actions {
         flex-direction: column;

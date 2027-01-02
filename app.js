@@ -63,7 +63,7 @@ document.addEventListener('DOMContentLoaded', () => {
     /* ==========================================================================
        4. DYNAMIC TYPING EFFECT
        ========================================================================== */
-    const roles = ["Power BI Development", "SQL Development", "DAX & Data Modeling", "Microsoft Fabric", "Data Engineering"];
+    const roles = ["Power BI Development", "SQL Development", "Data Engineering", "DAX & Data Modeling", "Databricks & Fabric"];
     const rolesText = document.getElementById('roles-text');
     let roleIndex = 0;
     let charIndex = 0;
@@ -97,6 +97,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     typeEffect();
+
+    // The footer always shows the current year
+    const copyrightYear = document.getElementById('copyright-year');
+    if (copyrightYear) copyrightYear.textContent = new Date().getFullYear();
 
     /* ==========================================================================
        5. PROJECT DETAILS MODAL & CAROUSEL SYSTEM
@@ -185,6 +189,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         "15 notebooks, and separate jobs for the first load, later changes and maintenance.",
                         "Watermarks that remember how far the last load went. They only move when every step has succeeded.",
                         "Customer history (SCD type 2) with a start date, an end date and a mark on the current version.",
+                        "A summary view with one row per customer: orders, spend, last order, active subscriptions, open support tickets and location.",
                         "Checks between the layers. Invalid rows go to a quarantine table.",
                         "A recovery notebook that shows what failed and prepares the command to restore a table."
                     ]
@@ -662,61 +667,56 @@ document.addEventListener('DOMContentLoaded', () => {
     const certificationsData = [
         {
             badge: "Microsoft Certified",
-            issuer: "Microsoft Official Credential",
+            issuer: "Microsoft",
             title: "Microsoft Certified: Fabric Data Engineer Associate",
-            status: "Verified Credential",
             certId: "DP-700",
             certUrl: "https://learn.microsoft.com/credentials/certifications/fabric-data-engineer-associate/",
-            desc: "Demonstrates expertise in designing, creating, and managing enterprise analytics solutions using Microsoft Fabric, OneLake, Data Factory pipelines, and PySpark.",
-            details: "Validates end-to-end data platform architecture in Microsoft Fabric. Demonstrates proficiency in ingesting and transforming data with Fabric Data Factory & Spark notebooks, configuring OneLake delta tables, building DirectLake semantic models in Power BI, and establishing Medallion architecture (Bronze, Silver, Gold).",
+            desc: "Microsoft exam on building data solutions in Fabric: loading and transforming data, running pipelines, and keeping them secure and fast.",
+            details: "The exam has three parts: setting up and managing an analytics solution, loading and transforming data, and monitoring and improving the solution. It includes Data Factory pipelines, Spark notebooks with PySpark, Delta tables in OneLake, full and incremental loads, streaming data and access control.",
             skills: ["Microsoft Fabric", "OneLake", "Delta Lake", "Fabric Data Factory", "PySpark", "DirectLake", "Dataflows Gen2"],
             previewImg: "fabric_certified_badge.png"
         },
         {
             badge: "Codebasics Certified",
-            issuer: "Codebasics Platform",
+            issuer: "Codebasics",
             title: "Get Job Ready: Power BI Data Analytics for All Levels 3.0",
-            status: "Verified Credential",
             certId: "CB-49-579515",
             certUrl: "https://codebasics.io/certificate/CB-49-579515",
-            desc: "Comprehensive certification covering end-to-end Power BI analytics, complex DAX measures, data modeling, automated ETL refreshes, and executive dashboard development.",
-            details: "This certification validates proficiency in building Power BI business intelligence solutions. Key competencies include advanced data modeling across 10+ relational tables, complex DAX calculations (Time Intelligence, CALCULATE, RankX), automated ETL refreshes via Power Query, and designing executive multi-page dashboards with drill-through capabilities.",
+            desc: "A Power BI course from start to finish: cleaning data, building the data model, writing DAX measures and designing dashboards.",
+            details: "The course covers cleaning and refreshing data with Power Query, a star schema model with more than 10 related tables, DAX measures such as CALCULATE, RANKX and time intelligence, and dashboards with several pages and drill-through to the details.",
             skills: ["Power BI", "DAX Measures", "Power Query", "Data Modeling", "Business Intelligence", "Star Schema"],
             previewImg: "https://images.codebasics.io/filters:format(webp)/fit-in/650x650/uploads/learner-portfolio/projects/screenshot/579515/68b4025a1b813/69069e9b05.png"
         },
         {
             badge: "Codebasics Certified",
-            issuer: "Codebasics Platform",
+            issuer: "Codebasics",
             title: "SQL Beginner to Advanced For Data Professionals",
-            status: "Verified Credential",
             certId: "CB-50-579515",
             certUrl: "https://codebasics.io/certificate/CB-50-579515",
-            desc: "Advanced database engineering certification demonstrating mastery in writing complex T-SQL queries, window functions, stored procedures, subqueries, and performance tuning.",
-            details: "Validates advanced SQL query engineering and relational database design. Demonstrates expertise in writing complex multi-table JOIN queries, window functions (ROW_NUMBER, DENSE_RANK, LEAD, LAG), performance tuning via indexing strategies, creating automated stored procedures and dynamic database views.",
+            desc: "A SQL course from the basics to advanced work: joins, window functions, stored procedures and faster queries.",
+            details: "The course covers joins across several tables, subqueries, window functions such as ROW_NUMBER, DENSE_RANK, LEAD and LAG, views, stored procedures, and making queries faster with indexes.",
             skills: ["SQL Server", "Window Functions", "Stored Procedures", "Query Optimization", "Database Indexing", "T-SQL"],
             previewImg: "https://images.codebasics.io/filters:format(webp)/fit-in/650x650/uploads/learner-portfolio/projects/screenshot/579515/68b3dfb7533a6/6bbd1e8fe4.png"
         },
         {
             badge: "Codebasics Certified",
-            issuer: "Codebasics Platform",
+            issuer: "Codebasics",
             title: "Excel: Mother of Business Intelligence",
-            status: "Verified Credential",
             certId: "CB-51-579515",
             certUrl: "https://codebasics.io/certificate/CB-51-579515",
-            desc: "Foundational business intelligence certification focusing on advanced Excel data wrangling, dynamic pivot tables, Power Query data transformations, and automated reporting routines.",
-            details: "Validates comprehensive mastery over Microsoft Excel for business analytics and data reporting. Focuses on Power Query ETL routines, dynamic Pivot Tables, nested formulas (VLOOKUP, INDEX/MATCH, XLOOKUP), conditional formatting, and creating interactive sales & financial dashboards.",
+            desc: "An Excel course for business analysis: cleaning data, pivot tables, Power Query and reports that refresh.",
+            details: "The course covers Power Query, pivot tables, lookup formulas such as VLOOKUP, INDEX / MATCH and XLOOKUP, conditional formatting, and interactive sales and finance dashboards.",
             skills: ["Excel BI", "Pivot Tables", "Power Query", "Data Cleansing", "Financial Modeling", "Macros"],
             previewImg: "https://images.codebasics.io/filters:format(webp)/fit-in/650x650/uploads/learner-portfolio/projects/screenshot/579515/68b3dfb765227/fbdbde466f.png"
         },
         {
             badge: "Microsoft Certified",
-            issuer: "Microsoft Official Credential",
+            issuer: "Microsoft",
             title: "Microsoft Certified: Power BI Data Analyst Associate",
-            status: "Microsoft Credential",
             certId: "PL-300",
             certUrl: "https://learn.microsoft.com/credentials/certifications/data-analyst-associate/",
-            desc: "Covers preparing and modeling data, visualizing and analyzing it, and managing and securing Power BI.",
-            details: "Covers preparing data, modeling data, visualizing and analyzing data, and managing and securing Power BI.",
+            desc: "Microsoft exam on the full work of a Power BI analyst: preparing data, modeling it, building reports and keeping them secure.",
+            details: "The exam has four parts: preparing the data with Power Query, modeling it with relationships and DAX, building and analyzing reports, and managing and securing Power BI, for example with row-level security.",
             skills: ["Power BI", "DAX", "Power Query", "Data Modeling"],
             previewImg: ""
         }
@@ -900,7 +900,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             <span class="modal-project-badge" style="${badgeStyle}">${badgeIcon} ${cert.badge}</span>
                         </div>
                         <h2 class="modal-title" style="margin-top: 8px;">${cert.title}</h2>
-                        <p class="modal-domain">Credential ID: <strong>${cert.certId}</strong> • Status: <span style="color: ${isMs ? '#2563eb' : '#059669'}; font-weight: 700;">${cert.status}</span></p>
+                        <p class="modal-domain">${isMs ? 'Exam' : 'Certificate number'}: <strong>${cert.certId}</strong></p>
                     </div>
 
                     <div class="modal-desc-section">
@@ -909,12 +909,12 @@ document.addEventListener('DOMContentLoaded', () => {
                     </div>
 
                     <div class="modal-details-section">
-                        <h4>Skills & Competencies Validated</h4>
+                        <h4>What it covers</h4>
                         <p class="modal-details-text">${cert.details}</p>
                     </div>
 
                     <div class="modal-tools-section">
-                        <h4>Core Topics Certified</h4>
+                        <h4>Main topics</h4>
                         <div class="modal-tools-list">
                             ${skillsTagsHtml}
                         </div>
@@ -922,7 +922,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
                     <div class="modal-links-row" style="margin-top: 24px;">
                         <a href="${cert.certUrl}" target="_blank" rel="noopener noreferrer" class="modal-btn-link" style="${btnStyle} width: 100%; justify-content: center; font-size: 1rem; padding: 14px 20px;">
-                            <i class="bi bi-box-arrow-up-right"></i> Verify Official Credential (${cert.certId})
+                            <i class="bi bi-box-arrow-up-right"></i> ${isMs ? 'Read about this exam on Microsoft Learn' : 'See the certificate on Codebasics'}
                         </a>
                     </div>
                 </div>
@@ -934,9 +934,9 @@ document.addEventListener('DOMContentLoaded', () => {
                             <div id="badge-fallback-${index}" style="display: none; flex-direction: column; align-items: center; justify-content: center; padding: 40px 20px; background: var(--color-primary-light); border: 2px dashed var(--color-primary); border-radius: var(--border-radius-xl); width: 100%;">
                                 <i class="bi bi-patch-check-fill" style="font-size: 4rem; color: var(--color-primary); margin-bottom: 12px;"></i>
                                 <h3 style="font-size: 1.2rem; font-weight: 800; color: var(--text-main); margin-bottom: 4px;">${cert.title}</h3>
-                                <span style="font-size: 0.9rem; font-weight: 700; color: var(--color-primary);">Credential ID: ${cert.certId}</span>
+                                <span style="font-size: 0.9rem; font-weight: 700; color: var(--color-primary);">${isMs ? 'Exam' : 'Certificate'} ${cert.certId}</span>
                             </div>
-                            <div class="carousel-caption" style="margin-top: 16px; width: 100%;">Official Verified Credential Badge (${cert.certId})</div>
+                            <div class="carousel-caption" style="margin-top: 16px; width: 100%;">${isMs ? 'Microsoft certification' : 'Codebasics certificate'} (${cert.certId})</div>
                         </div>
                     </div>
                 </div>
