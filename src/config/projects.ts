@@ -249,6 +249,7 @@ export const projects: Project[] = [
       'Marks each record as new, changed or unchanged, then writes the changes with a Delta MERGE.',
       'Remembers how far the last load went with watermarks, which only move when every step has succeeded.',
       'Keeps customer history (SCD type 2) with a start date, an end date and a mark on the current version.',
+      'Gives a summary view with one row per customer: orders, spend, last order, active subscriptions, open support tickets and location.',
       'Compares row counts between the layers, and moves invalid rows to a quarantine table.',
       'Runs as separate jobs for the first load, later changes and maintenance, deployed with Databricks Asset Bundles.',
     ],
