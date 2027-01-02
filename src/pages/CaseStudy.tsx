@@ -67,13 +67,15 @@ export default function CaseStudy({ project }: { project: Project }) {
       <Block title="Implementation">
         <ul className="list-disc space-y-2.5 pl-5 marker:text-blue">{project.implementation.map((item) => <li key={item}>{item}</li>)}</ul>
       </Block>
-      <Block title="Challenges and solutions">
-        <dl className="grid gap-6">
-          {project.challenges.map((item) => (
-            <div key={item.challenge}><dt className="font-semibold text-text">{item.challenge}</dt><dd className="mt-1">{item.solution}</dd></div>
-          ))}
-        </dl>
-      </Block>
+      {project.challenges && (
+        <Block title="Challenges and solutions">
+          <dl className="grid gap-6">
+            {project.challenges.map((item) => (
+              <div key={item.challenge}><dt className="font-semibold text-text">{item.challenge}</dt><dd className="mt-1">{item.solution}</dd></div>
+            ))}
+          </dl>
+        </Block>
+      )}
       {project.results && (
         <Block title="Results">
           <ul className="grid gap-3">{project.results.map((item) => <li key={item} className="flex gap-3 font-medium text-text"><Check size={20} aria-hidden="true" className="mt-1 shrink-0 text-cyan" />{item}</li>)}</ul>

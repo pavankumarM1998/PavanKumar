@@ -25,14 +25,13 @@ export interface Project {
   tagline: string
   group: ProjectGroup
   status: { label: string; tone: StatusTone }
-  highlights: string[]
   stack: string[]
   problem: string
   objective: string
   architecture: string
   flow: FlowStep[]
   implementation: string[]
-  challenges: { challenge: string; solution: string }[]
+  challenges?: { challenge: string; solution: string }[]
   /** Leave out when there is nothing measured or verified to report. */
   results?: string[]
   /** What a reader should know before relying on this page. */
